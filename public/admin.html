@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - V-SAT Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="flex-between" style="align-items: flex-start;">
+            <div>
+                <img src="logo.png" alt="Vignan Logo" style="width: 100%; max-width: 300px; height: auto; margin-bottom: 10px;">
+                <h1 style="font-size: 1.5rem;">Admin Portal</h1>
+                <p class="subtitle" style="margin-bottom: 10px;">Manage V-SAT Registrations and Exam Settings</p>
+            </div>
+            <a href="index.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">&larr; Back to Registration Form</a>
+        </div>
+        
+        <div class="card" style="margin-bottom: 20px;">
+            <h2>Exam Settings (Dates & Slots)</h2>
+            <div class="settings-grid">
+                <!-- Manage Dates -->
+                <div class="settings-panel">
+                    <label>Available Exam Dates</label>
+                    <div class="input-with-button" style="margin-top: 8px;">
+                        <input type="date" id="newDateInput">
+                        <button type="button" id="addDateBtn" style="padding: 10px 16px;">Add</button>
+                    </div>
+                    <div class="tag-list" id="datesList">
+                        <!-- Dates will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Manage Slots -->
+                <div class="settings-panel">
+                    <label>Available Exam Slots</label>
+                    <div class="input-with-button" style="margin-top: 8px;">
+                        <input type="text" id="newSlotInput" placeholder="e.g. 10:00 AM - 12:00 PM">
+                        <button type="button" id="addSlotBtn" style="padding: 10px 16px;">Add</button>
+                    </div>
+                    <div class="tag-list" id="slotsList">
+                        <!-- Slots will be populated here -->
+                    </div>
+                </div>
+            </div>
+            <button id="saveSettingsBtn" style="width: auto;">Save Changes</button>
+        </div>
+
+        <div class="card">
+            <div class="flex-between" style="margin-bottom: 0;">
+                <h2 style="border: none; margin: 0; padding: 0;">Registered Students</h2>
+                <button id="downloadExcelBtn" style="width: auto; background-color: #10b981;">Download as Excel</button>
+            </div>
+            
+            <div style="overflow-x: auto;">
+                <table id="registrationsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Program</th>
+                            <th>Course</th>
+                            <th>Branch</th>
+                            <th>Exam Date</th>
+                            <th>Exam Slot</th>
+                            <th>Registration Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrationsBody">
+                        <tr>
+                            <td colspan="10" style="text-align: center;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div id="toast"></div>
+    <script src="admin.js"></script>
+</body>
+</html>

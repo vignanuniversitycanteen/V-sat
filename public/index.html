@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-SAT Examination Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <img src="logo.png" alt="Vignan's Foundation for Science, Technology & Research" style="width: 100%; max-width: 500px; height: auto; margin-bottom: 20px;">
+                <h2 style="margin-top: 10px;">V-SAT Examination Registration</h2>
+                <p class="subtitle">Please fill out all the details carefully as per your SSC records.</p>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-grid">
+                    <!-- Personal Details -->
+                    <div class="form-group full-width">
+                        <label for="fullName">Applicant's Full Name (As per SSC record) *</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email ID *</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number *</label>
+                        <input type="tel" id="mobile" name="mobile" required placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="religion">Religion *</label>
+                        <select id="religion" name="religion" required>
+                            <option value="">Select Religion</option>
+                            <option value="Hindu">Hindu</option>
+                            <option value="Muslim">Muslim</option>
+                            <option value="Christian">Christian</option>
+                            <option value="Sikh">Sikh</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Address Details -->
+                    <div class="form-group full-width">
+                        <label for="address">Address *</label>
+                        <input type="text" id="address" name="address" required placeholder="Door No, Street Name, Area">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="townCity">Town/City *</label>
+                        <input type="text" id="townCity" name="townCity" required placeholder="Enter town or city">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="district">District *</label>
+                        <input type="text" id="district" name="district" required placeholder="Enter district">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State *</label>
+                        <input type="text" id="state" name="state" required placeholder="Enter state">
+                    </div>
+
+                    <!-- Academic Details -->
+                    <div class="form-group">
+                        <label for="interGroup">Inter Group (10+2) *</label>
+                        <select id="interGroup" name="interGroup" required>
+                            <option value="">Select Group</option>
+                            <option value="MPC">MPC</option>
+                            <option value="BPC">BPC</option>
+                            <option value="MEC">MEC</option>
+                            <option value="CEC">CEC</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="programLevel">Program Level *</label>
+                        <select id="programLevel" name="programLevel" required>
+                            <option value="">Select Program Level</option>
+                            <option value="UG">Undergraduate (UG)</option>
+                            <option value="PG">Postgraduate (PG)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Course *</label>
+                        <select id="course" name="course" required disabled>
+                            <option value="">Select Course</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branch">Branch *</label>
+                        <select id="branch" name="branch" required disabled>
+                            <option value="">Select Branch</option>
+                        </select>
+                    </div>
+
+                    <!-- Exam Details -->
+                    <div class="form-group">
+                        <label for="examDate">Exam Date *</label>
+                        <select id="examDate" name="examDate" required>
+                            <option value="">Loading dates...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="examSlot">Exam Slot *</label>
+                        <select id="examSlot" name="examSlot" required>
+                            <option value="">Loading slots...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width" style="margin-top: 20px;">
+                        <button type="submit" id="submitBtn">Submit Registration</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="toast"></div>
+    <script src="app.js"></script>
+</body>
+</html>
