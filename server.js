@@ -22,6 +22,17 @@ if (!fs.existsSync(SETTINGS_FILE)) {
     fs.writeFileSync(SETTINGS_FILE, JSON.stringify({ dates: [], slots: [] }));
 }
 
+// --- Endpoints for Authentication ---
+app.post('/api/login', (req, res) => {
+    const { username, password } = req.body;
+    // Simple hardcoded check for demo purposes
+    if (username === 'admin' && password === 'admin123') {
+        res.json({ success: true, token: 'fake-jwt-token-12345' });
+    } else {
+        res.status(401).json({ success: false, error: 'Invalid username or password' });
+    }
+});
+
 // --- Endpoints for Settings (Exam Dates & Slots) ---
 
 app.get('/api/settings', (req, res) => {

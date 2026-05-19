@@ -13,9 +13,6 @@ const programs = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    const programLevel = document.getElementById('programLevel');
-    const course = document.getElementById('course');
-    const branch = document.getElementById('branch');
     const examDate = document.getElementById('examDate');
     const examSlot = document.getElementById('examSlot');
     const form = document.getElementById('registrationForm');
@@ -42,38 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
             examSlot.innerHTML = '<option value="">Error loading slots</option>';
         });
 
-    // Handle program level change
-    programLevel.addEventListener('change', (e) => {
-        const level = e.target.value;
-        course.innerHTML = '<option value="">Select Course</option>';
-        branch.innerHTML = '<option value="">Select Branch</option>';
-        branch.disabled = true;
-
-        if (level && programs[level]) {
-            course.disabled = false;
-            Object.keys(programs[level]).forEach(c => {
-                course.innerHTML += `<option value="${c}">${c}</option>`;
-            });
-        } else {
-            course.disabled = true;
-        }
-    });
-
-    // Handle course change
-    course.addEventListener('change', (e) => {
-        const c = e.target.value;
-        const level = programLevel.value;
-        branch.innerHTML = '<option value="">Select Branch</option>';
-
-        if (c && level && programs[level][c]) {
-            branch.disabled = false;
-            programs[level][c].forEach(b => {
-                branch.innerHTML += `<option value="${b}">${b}</option>`;
-            });
-        } else {
-            branch.disabled = true;
-        }
-    });
+    // No more course/branch logic here.
 
     // Handle form submission
     form.addEventListener('submit', (e) => {
@@ -99,8 +65,6 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(resData => {
             showToast('Registration successful!');
             form.reset();
-            course.disabled = true;
-            branch.disabled = true;
         })
         .catch(err => {
             console.error(err);

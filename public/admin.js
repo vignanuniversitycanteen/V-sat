@@ -8,9 +8,54 @@ document.addEventListener('DOMContentLoaded', () => {
     const newSlotInput = document.getElementById('newSlotInput');
     const registrationsBody = document.getElementById('registrationsBody');
 
-    // Fetch initial data
-    fetchSettings();
-    fetchRegistrations();
+    const loginContainer = document.getElementById('loginContainer');
+    const adminContainer = document.getElementById('adminContainer');
+    const loginForm = document.getElementById('loginForm');
+
+    // Check if already logged in (simple session check)
+    if (sessionStorage.getItem('adminToken')) {
+        showDashboard();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const btn = document.getElementById('loginBtn');
+        
+        btn.textContent = 'Logging in...';
+        btn.disabled = true;
+
+        fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                sessionStorage.setItem('adminToken', data.token);
+                showDashboard();
+            } else {
+                showToast(data.error || 'Login failed');
+            }
+        })
+        .catch(err => {
+            showToast('Error connecting to server');
+            console.error(err);
+        })
+        .finally(() => {
+            btn.textContent = 'Login';
+            btn.disabled = false;
+        });
+    });
+
+    function showDashboard() {
+        loginContainer.style.display = 'none';
+        adminContainer.style.display = 'block';
+        fetchSettings();
+        fetchRegistrations();
+    }
 
     // Event Listeners
     document.getElementById('addDateBtn').addEventListener('click', () => {
@@ -115,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderTable() {
         if (registrationsData.length === 0) {
-            registrationsBody.innerHTML = '<tr><td colspan="10" style="text-align: center;">No registrations found.</td></tr>';
+            registrationsBody.innerHTML = '<tr><td colspan="9" style="text-align: center;">No registrations found.</td></tr>';
             return;
         }
 
@@ -125,14 +170,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const date = new Date(reg.timestamp).toLocaleString();
             row.innerHTML = `
                 <td>${index + 1}</td>
-                <td><strong>${reg.fullName}</strong></td>
-                <td>${reg.email}</td>
-                <td>${reg.mobile}</td>
-                <td><span class="badge">${reg.programLevel}</span></td>
-                <td>${reg.course || '-'}</td>
-                <td>${reg.branch || '-'}</td>
-                <td>${reg.examDate}</td>
-                <td>${reg.examSlot}</td>
+                <td><strong>${reg.fullName || '-'}</strong></td>
+                <td>${reg.email || '-'}</td>
+                <td>${reg.mobile || '-'}</td>
+                <td>${reg.gender || '-'}</td>
+                <td>${reg.location || '-'}</td>
+                <td>${reg.examDate || '-'}</td>
+                <td>${reg.examSlot || '-'}</td>
                 <td style="font-size: 0.875rem; color: #64748b;">${date}</td>
             `;
             registrationsBody.appendChild(row);
@@ -148,22 +192,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // Prepare data for Excel
         const excelData = registrationsData.map((reg, index) => ({
             'S.No': index + 1,
-            'Full Name': reg.fullName,
-            'Email ID': reg.email,
-            'Mobile Number': reg.mobile,
-            'Date of Birth': reg.dob,
-            'Gender': reg.gender,
-            'Religion': reg.religion,
-            'Address': reg.address,
-            'Town/City': reg.townCity,
-            'District': reg.district,
-            'State': reg.state,
-            'Inter Group': reg.interGroup,
-            'Program Level': reg.programLevel,
-            'Course': reg.course,
-            'Branch': reg.branch,
-            'Exam Date': reg.examDate,
-            'Exam Slot': reg.examSlot,
+            'Full Name': reg.fullName || '-',
+            'Email ID': reg.email || '-',
+            'Mobile Number': reg.mobile || '-',
+            'Gender': reg.gender || '-',
+            'Location': reg.location || '-',
+            'Exam Date': reg.examDate || '-',
+            'Exam Slot': reg.examSlot || '-',
             'Registration Timestamp': new Date(reg.timestamp).toLocaleString()
         }));
 
